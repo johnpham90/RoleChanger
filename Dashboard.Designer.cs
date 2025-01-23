@@ -255,6 +255,7 @@ namespace RoleChanger
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(2859, 1610);
             this.Controls.Add(this.btnRemove);
             this.Controls.Add(this.btnUnassignTeam);
