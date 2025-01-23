@@ -321,9 +321,73 @@ namespace RoleChanger
             catch (Exception x)
             {
                 lblProgressGrant.Visible = false;
-                MessageBox.Show("hmmm ...Something is not right . Please see the instructions and try again");
+                MessageBox.Show("hmmm ...Something is not right . Please see the instructions and try again" + x.ToString());
             }
         }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                lblProgressGrant.Text = "Working on it ..Please wait";
+                lblProgressGrant.Visible = true;
+                UserID = new Guid(cmbUser.SelectedValue.ToString()); //you can get rid the static userid as code improvemnet
+
+                CrmServiceClient crm365Service = null;
+                crm365Service = new CrmServiceClient($@"AuthType=ClientSecret;url={serviceURL};ClientId={clientID};ClientSecret={secret}");
+                bool ready = crm365Service.IsReady;
+
+                ////change it to some random business units to clear the role/ you can use dissaccociate to do it in the correct way
+                //var crm365Servicecontext1 = new CDCEPServiceContext(crm365Service);
+                //SetBusinessSystemUserRequest changeUserBURequest1 = new SetBusinessSystemUserRequest();
+                //changeUserBURequest.BusinessId = (CDCEP.BusinessUnit)cmbBusinessUnit.Items[0]).BusinessUnitId;
+                //changeUserBURequest.UserId = UserID;
+                //changeUserBURequest.ReassignPrincipal = new EntityReference("systemuser", UserID);
+                //crm365Service.Execute(changeUserBURequest1);
+
+
+                var crm365Servicecontext = new CDCEPServiceContext(crm365Service);
+                SetBusinessSystemUserRequest changeUserBURequest = new SetBusinessSystemUserRequest();
+                changeUserBURequest.BusinessId = new Guid((cmbBusinessUnit.SelectedValue.ToString()));
+                changeUserBURequest.UserId = UserID;
+                changeUserBURequest.ReassignPrincipal = new EntityReference("systemuser", UserID);
+                crm365Service.Execute(changeUserBURequest);
+
+
+
+                //remove all existing roles
+
+
+
+                //
+
+
+                crm365Service.Disassociate(
+                                    "systemuser",
+                                    UserID,
+                                    new Relationship("systemuserroles_association"),
+                                    new EntityReferenceCollection() { new EntityReference("role", new Guid(cmbRoles.SelectedValue.ToString())) });
+                //if (!chkKeepExistingRole.Checked)
+                //    RemoveAllRoles(UserID, crm365Service);
+                //crm365Service.Associate(
+                //                    "systemuser",
+                //                    UserID,
+                //                    new Relationship("systemuserroles_association"),
+                //                    new EntityReferenceCollection() { new EntityReference("role", new Guid(cmbRoles.SelectedValue.ToString())) });
+                ////lblProgressGrant.Visible = false;
+                txtInfo.Text = GetuserInfo(new Guid(cmbUser.SelectedValue.ToString()));
+                lblProgressGrant.Text = "Role Changed Successfully";
+
+
+
+            }
+            catch (Exception x)
+            {
+                lblProgressGrant.Visible = false;
+                MessageBox.Show("hmmm ...Something is not right . Please see the instructions and try again" + x.ToString());
+            }
+        }
+
         private void RemoveAllRoles(Guid userid, CrmServiceClient _service)
         {
 
@@ -433,6 +497,8 @@ namespace RoleChanger
                 MessageBox.Show("hmmm ...Something is not quite right . Please see the instructions and try again");
             }
         }
+
+
     }
 }
 

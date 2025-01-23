@@ -47,11 +47,12 @@ namespace RoleChanger
             this.label4 = new System.Windows.Forms.Label();
             this.chkKeepExistingRole = new System.Windows.Forms.CheckBox();
             this.btnUnassignTeam = new System.Windows.Forms.Button();
+            this.btnRemove = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnGrant
             // 
-            this.btnGrant.Location = new System.Drawing.Point(275, 718);
+            this.btnGrant.Location = new System.Drawing.Point(96, 718);
             this.btnGrant.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.btnGrant.Name = "btnGrant";
             this.btnGrant.Size = new System.Drawing.Size(174, 109);
@@ -221,7 +222,7 @@ namespace RoleChanger
             this.chkKeepExistingRole.AutoSize = true;
             this.chkKeepExistingRole.Checked = true;
             this.chkKeepExistingRole.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkKeepExistingRole.Location = new System.Drawing.Point(485, 757);
+            this.chkKeepExistingRole.Location = new System.Drawing.Point(545, 757);
             this.chkKeepExistingRole.Margin = new System.Windows.Forms.Padding(6, 7, 6, 7);
             this.chkKeepExistingRole.Name = "chkKeepExistingRole";
             this.chkKeepExistingRole.Size = new System.Drawing.Size(262, 33);
@@ -240,11 +241,22 @@ namespace RoleChanger
             this.btnUnassignTeam.UseVisualStyleBackColor = true;
             this.btnUnassignTeam.Click += new System.EventHandler(this.btnUnassignTeam_Click);
             // 
+            // btnRemove
+            // 
+            this.btnRemove.Location = new System.Drawing.Point(300, 718);
+            this.btnRemove.Name = "btnRemove";
+            this.btnRemove.Size = new System.Drawing.Size(180, 109);
+            this.btnRemove.TabIndex = 10;
+            this.btnRemove.Text = "Remove Role";
+            this.btnRemove.UseVisualStyleBackColor = true;
+            this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(2859, 1522);
+            this.ClientSize = new System.Drawing.Size(2859, 1610);
+            this.Controls.Add(this.btnRemove);
             this.Controls.Add(this.btnUnassignTeam);
             this.Controls.Add(this.chkKeepExistingRole);
             this.Controls.Add(this.txtInfo);
@@ -292,5 +304,6 @@ namespace RoleChanger
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.CheckBox chkKeepExistingRole;
         private System.Windows.Forms.Button btnUnassignTeam;
+        private System.Windows.Forms.Button btnRemove;
     }
 }
