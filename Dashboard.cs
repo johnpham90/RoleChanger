@@ -211,22 +211,39 @@ namespace RoleChanger
             //            u.InternalEMailAddress == "Malhar.Desai@va.gov" || u.InternalEMailAddress == "kimberly.vanallen@va.gov" || u.InternalEMailAddress == "shiju.hameedkunju@va.gov")
             //            && u.InternalEMailAddress == loggedinuserEmail
 
-            var authusers1 = from x in crm365Servicecontext.new_RoleChangerAccessSet
-                             select x.new_AuthorisedUserEmail.ToList();
+           // var authusers1 = from x in crm365Servicecontext.new_RoleChangerAccessSet
+                             //select x.new_AuthorisedUserEmail.ToList();
+            
 
-            var users = from u in crm365Servicecontext.SystemUserSet
-                        join r in crm365Servicecontext.new_RoleChangerAccessSet
-                        on u.InternalEMailAddress equals r.new_AuthorisedUserEmail
-                        where u.InternalEMailAddress == loggedinuserEmail //restricts only the logged in user
+            if (crm365Service.ConnectedOrgFriendlyName != "VA MSP PreProd1 ")
+            {
+                var users = from u in crm365Servicecontext.SystemUserSet
+                            join r in crm365Servicecontext.new_RoleChangerAccessSet
+                            on u.InternalEMailAddress equals r.new_AuthorisedUserEmail
+                            where u.InternalEMailAddress == loggedinuserEmail //restricts only the logged in user
+                            select u;
+                // where u.InternalEMailAddress  (Select loggedinuserEmail from crm365Servicecontext.new_RoleChangerAccessSet)
+                // && u.new_AuthorisedUserEmail == loggedinuserEmail
 
-                        // where u.InternalEMailAddress  (Select loggedinuserEmail from crm365Servicecontext.new_RoleChangerAccessSet)
-                        // && u.new_AuthorisedUserEmail == loggedinuserEmail
+                cmbUser.DisplayMember = "fullname";
+                cmbUser.ValueMember = "id";
+                cmbUser.DataSource = users.ToList();
+            }
+            else
+            {
+                var users = from u in crm365Servicecontext.SystemUserSet
+                            where u.InternalEMailAddress == loggedinuserEmail //restricts only the logged in user
+                            select u;
+                // where u.InternalEMailAddress  (Select loggedinuserEmail from crm365Servicecontext.new_RoleChangerAccessSet)
+                // && u.new_AuthorisedUserEmail == loggedinuserEmail
 
+                cmbUser.DisplayMember = "fullname";
+                cmbUser.ValueMember = "id";
+                cmbUser.DataSource = users.ToList();
+            }
 
-                        select u;
-            cmbUser.DisplayMember = "fullname";
-            cmbUser.ValueMember = "id";
-            cmbUser.DataSource = users.ToList();
+                       
+            
 
 
 
@@ -323,6 +340,39 @@ namespace RoleChanger
                 lblProgressGrant.Visible = false;
                 MessageBox.Show("hmmm ...Something is not right . Please see the instructions and try again" + x.ToString());
             }
+        }
+
+        //MISC BUTTON CODE ORIGINALLY CREATED FOR OMC Release 1.0.0.0.2.0
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            CrmServiceClient crm365Service = null;
+            crm365Service = new CrmServiceClient($@"AuthType=ClientSecret;url={serviceURL};ClientId={clientID};ClientSecret={secret}");
+            bool ready = crm365Service.IsReady;
+
+            ////change it to some random business units to clear the role/ you can use dissaccociate to do it in the correct way
+            //var crm365Servicecontext1 = new CDCEPServiceContext(crm365Service);
+            //SetBusinessSystemUserRequest changeUserBURequest1 = new SetBusinessSystemUserRequest();
+            //changeUserBURequest.BusinessId = (CDCEP.BusinessUnit)cmbBusinessUnit.Items[0]).BusinessUnitId;
+            //changeUserBURequest.UserId = UserID;
+            //changeUserBURequest.ReassignPrincipal = new EntityReference("systemuser", UserID);
+            //crm365Service.Execute(changeUserBURequest1);
+
+
+            //var crm365Servicecontext = new CDCEPServiceContext(crm365Service);
+            //SetBusinessSystemUserRequest changeUserBURequest = new SetBusinessSystemUserRequest();
+            //changeUserBURequest.BusinessId = new Guid((cmbBusinessUnit.SelectedValue.ToString()));
+            //changeUserBURequest.UserId = UserID;
+            //changeUserBURequest.ReassignPrincipal = new EntityReference("systemuser", UserID);
+            //crm365Service.Execute(changeUserBURequest);
+
+            //for each user get convert names to systemuserid's and apply roles
+            crm365Service.Associate(
+                                "systemuser",
+                                UserID,
+                                new Relationship("systemuserroles_association"),
+                                new EntityReferenceCollection() { new EntityReference("role", new Guid(cmbRoles.SelectedValue.ToString())) });
+            //lblProgressGrant.Visible = false;
+            txtInfo.Text = GetuserInfo(new Guid(cmbUser.SelectedValue.ToString()));
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
@@ -498,7 +548,7 @@ namespace RoleChanger
             }
         }
 
-
+     
     }
 }
 

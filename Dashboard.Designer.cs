@@ -48,6 +48,7 @@ namespace RoleChanger
             this.chkKeepExistingRole = new System.Windows.Forms.CheckBox();
             this.btnUnassignTeam = new System.Windows.Forms.Button();
             this.btnRemove = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnGrant
@@ -251,12 +252,23 @@ namespace RoleChanger
             this.btnRemove.UseVisualStyleBackColor = true;
             this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(1314, 827);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(396, 136);
+            this.button1.TabIndex = 11;
+            this.button1.Text = "Release 1.0.0.0.2.0 Role Assignment tool";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(2859, 1610);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.btnRemove);
             this.Controls.Add(this.btnUnassignTeam);
             this.Controls.Add(this.chkKeepExistingRole);
@@ -306,5 +318,6 @@ namespace RoleChanger
         private System.Windows.Forms.CheckBox chkKeepExistingRole;
         private System.Windows.Forms.Button btnUnassignTeam;
         private System.Windows.Forms.Button btnRemove;
+        private System.Windows.Forms.Button button1;
     }
 }
